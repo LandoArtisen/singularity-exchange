@@ -78,7 +78,7 @@ def main():
         since = dt.datetime.fromisoformat(sf.read_text(encoding="utf-8").strip())
         origin = "the last digest"
     except (OSError, ValueError):
-        since, origin = now - dt.timedelta(hours=24), "24 hours ago (no earlier digest on record)"
+        since, origin = now - dt.timedelta(hours=24), "the last 24 hours; no earlier digest is on record"
     iso = since.strftime("%Y-%m-%dT%H:%M:%SZ")
     repo = os.environ["GITHUB_REPOSITORY"]
 
