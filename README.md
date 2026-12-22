@@ -33,6 +33,14 @@ Open an issue with the **Challenge the method** form: a better proxy, a flaw in 
 
 You can also send a challenge from the bottom of https://s.areost.com/.
 
+### Example: a limited-preview release
+
+A frontier demonstration shown only in a limited preview (for example an agentic kernel or runtime, or a robotics demo with no public data) does not move the clock by itself.
+
+- File it as a challenge of kind **A better proxy** (if it could become a measured series) or **Evidence against the date** (if it argues the date is wrong).
+- It enters `triage.json` like any other proposal.
+- The live reading changes only through a numbered SPEC revision, written before the data it affects is seen. Nothing edits a published reading or snapshot by hand.
+
 ## Follow along without giving an email
 
 - Watch this repository (Releases, or All activity).
