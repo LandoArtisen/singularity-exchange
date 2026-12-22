@@ -1,0 +1,10 @@
+title: "[idea] "
+labels: ["idea"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: What would make the clock more honest or more useful? Ideas that change the method go through a numbered SPEC revision.
+    validations:
+      required: true

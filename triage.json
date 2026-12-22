@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "rule": "Every proposal gets a triage pass: adopt, enhance or deprecate. Changes to the spec (spec_sha256), the record schema or the live clock need a human sign-off. Raw submissions are never published; only reviewed summaries are.",
+  "states": ["queued", "adopt", "enhance", "deprecate", "deferred"],
+  "item_fields": ["id", "received_utc", "kind", "summary", "state", "reason", "spec_change", "signed_off_by", "decided_utc"],
+  "items": []
+}

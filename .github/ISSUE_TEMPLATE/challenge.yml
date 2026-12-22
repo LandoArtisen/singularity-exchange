@@ -1,0 +1,42 @@
+name: Challenge the method
+description: A better proxy, a flaw in the method, or evidence against the date.
+title: "[challenge] "
+labels: ["challenge", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Each challenge gets a triage pass: adopt, enhance or deprecate. A change to the method is only a numbered SPEC revision, signed off by a person and written before the data it affects is seen.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of challenge
+      options:
+        - A better proxy
+        - A method flaw
+        - Evidence against the date
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: What would change it?
+      description: Name the source, the sentence or the number, and where to find it (a URL you opened).
+    validations:
+      required: true
+  - type: input
+    id: run_id
+    attributes:
+      label: Run id you are looking at (optional)
+      placeholder: 20261222T000501Z
+  - type: input
+    id: spec
+    attributes:
+      label: SPEC sha256, first 12 characters (optional)
+  - type: checkboxes
+    id: rule
+    attributes:
+      label: The rule
+      options:
+        - label: I understand a result that looks wrong is not, by itself, a reason to change the method.
+          required: true

@@ -1,0 +1,70 @@
+# Daily digest of this repository's public activity, emailed to the maintainer at 07:00 America/Denver.
+# GitHub cron runs in UTC, so it fires at 13:00 and 14:00 UTC; the gate sends once per Denver date, on the first
+# run at or after 07:00 Denver (13:00 UTC in summer time, 14:00 UTC in winter). The time of the last send is kept
+# in the Actions cache, so each digest covers everything since the one before.
+# Mail: Cloudflare Email Service (CF_EMAIL_TOKEN secret + CF_ACCOUNT_ID variable) first, Resend (RESEND_API_KEY
+# secret) as the fallback. DIGEST_TO is a secret and is masked; DIGEST_FROM is a variable on an onboarded domain.
+name: daily-digest
+on:
+  schedule:
+    - cron: "0 13 * * *"
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Send now even if today's digest was already sent
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+concurrency:
+  group: daily-digest
+  cancel-in-progress: false
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - id: when
+        run: |
+          echo "date=$(TZ=America/Denver date +%F)" >> "$GITHUB_OUTPUT"
+          echo "hour=$(TZ=America/Denver date +%H)" >> "$GITHUB_OUTPUT"
+      - id: restore
+        uses: actions/cache/restore@v6
+        with:
+          path: .digest-state
+          key: digest-${{ steps.when.outputs.date }}
+          restore-keys: digest-
+      - id: gate
+        env:
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
+          HIT: ${{ steps.restore.outputs.cache-hit }}
+          HOUR: ${{ steps.when.outputs.hour }}
+          DAY: ${{ steps.when.outputs.date }}
+        run: |
+          go=false
+          if [ "$FORCE" = "true" ]; then go=true; why="forced by hand"
+          elif [ "$HIT" = "true" ]; then why="already sent for Denver date $DAY"
+          elif [ "$((10#$HOUR))" -lt 7 ]; then why="before 07:00 Denver (now $HOUR:xx)"
+          else go=true; why="first run at or after 07:00 Denver on $DAY"; fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+          echo "Gate: go=$go ($why)" | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: steps.gate.outputs.go == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          STATE_FILE: .digest-state/last_sent.txt
+          DIGEST_TO: ${{ secrets.DIGEST_TO }}
+          DIGEST_FROM: ${{ vars.DIGEST_FROM }}
+          CF_ACCOUNT_ID: ${{ vars.CF_ACCOUNT_ID }}
+          CF_EMAIL_TOKEN: ${{ secrets.CF_EMAIL_TOKEN }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+        run: python3 .github/scripts/digest.py
+      - if: steps.gate.outputs.go == 'true' && success()
+        uses: actions/cache/save@v6
+        continue-on-error: true
+        with:
+          path: .digest-state
+          key: digest-${{ steps.when.outputs.date }}

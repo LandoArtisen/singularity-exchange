@@ -1,0 +1,152 @@
+{
+ "schema": 1,
+ "run_id": "20261219T000501Z",
+ "spec_sha256": "25509a2d930966bcb140a32c54c4d12b31a0fe98079b0e688544effc1ba66ccd",
+ "retrieved_utc": "2026-12-19T00:05:01.889146+00:00",
+ "next_run_utc": "2026-12-19T12:00:00+00:00",
+ "scheduled": true,
+ "verdict": "UNCHECKED",
+ "backtests": {
+  "total": 14,
+  "passed": 0,
+  "unchecked": 14
+ },
+ "previous_run_id": "20261218T120501Z",
+ "moved_days": 0,
+ "clock": {
+  "median": "2028-10-08",
+  "p10": "2028-03-28",
+  "p90": "2029-05-06",
+  "share_of_draws_paused": 0.0,
+  "decided_by": {
+   "Coverage": 0.0067,
+   "Compounding": 0.0233,
+   "Closure": 0.97
+  }
+ },
+ "conditions": {
+  "Coverage": {
+   "label": "PROXY",
+   "median": "2027-01-30",
+   "p10": "2026-12-19",
+   "p90": "2027-11-05",
+   "reading": "Slowest domain: law and government, at 84% on the MMLU-Pro exam (score rescaled so guessing is 0%). 8 of 9 domains measured.",
+   "reading_date": "2026-02-19",
+   "stale": true,
+   "sources": [
+    "MMLU-PRO",
+    "EPOCH-MODELS",
+    "EPOCH-BENCH"
+   ]
+  },
+  "Compounding": {
+   "label": "PROXY",
+   "median": "2027-05-30",
+   "p10": "2027-05-30",
+   "p90": "2027-05-30",
+   "reading": "3 of 4 good six-month steps in a row. Latest step grew 7.81 times. One router only.",
+   "reading_date": "2026-11-29",
+   "stale": false,
+   "good_steps": 3,
+   "sources": [
+    "OR-RANK-DAILY"
+   ]
+  },
+  "Closure": {
+   "label": "PROXY",
+   "median": "2028-10-03",
+   "p10": "2028-03-25",
+   "p90": "2029-04-15",
+   "reading": "33.3% of new papers used AI. Longest solo task: 17.4 hours. AI share of GitHub pushes: 17.8%.",
+   "reading_date": "2026-11-30",
+   "stale": true,
+   "sources": [
+    "EPOCH-RESEARCH-USE",
+    "METR-HORIZON",
+    "BOTCOMMITS"
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "EPOCH-BENCH",
+   "name": "Epoch AI benchmark results",
+   "used_for": "Coverage",
+   "url": "https://epoch.ai/data/benchmark_data.zip",
+   "status": 200,
+   "fresh": true,
+   "carried_from": null,
+   "problem": null
+  },
+  {
+   "id": "EPOCH-RESEARCH-USE",
+   "name": "Epoch AI: share of papers using AI",
+   "used_for": "Closure",
+   "url": "https://epoch.ai/data/ai_research_use_monthly.csv",
+   "status": 200,
+   "fresh": true,
+   "carried_from": null,
+   "problem": null
+  },
+  {
+   "id": "METR-HORIZON",
+   "name": "METR task horizon results",
+   "used_for": "Closure",
+   "url": "https://metr.org/assets/benchmark_results_1_1.yaml",
+   "status": 200,
+   "fresh": true,
+   "carried_from": null,
+   "problem": null
+  },
+  {
+   "id": "MMLU-PRO",
+   "name": "MMLU-Pro leaderboard results",
+   "used_for": "Coverage",
+   "url": "https://huggingface.co/datasets/TIGER-Lab/mmlu_pro_leaderboard_submission/resolve/main/results.csv",
+   "status": 200,
+   "fresh": true,
+   "carried_from": null,
+   "problem": null
+  },
+  {
+   "id": "EPOCH-MODELS",
+   "name": "Epoch AI model release dates",
+   "used_for": "Coverage",
+   "url": "https://epoch.ai/data/all_ai_models.csv",
+   "status": 200,
+   "fresh": true,
+   "carried_from": null,
+   "problem": null
+  },
+  {
+   "id": "BOTCOMMITS",
+   "name": "botcommits: AI share of GitHub pushes",
+   "used_for": "Closure",
+   "url": "https://botcommits.dev/data.json",
+   "status": 200,
+   "fresh": true,
+   "carried_from": null,
+   "problem": null
+  },
+  {
+   "id": "EPOCH-USAGE",
+   "name": "Epoch AI company usage reports",
+   "used_for": "cross-check only",
+   "url": "https://epoch.ai/data/ai_companies_usage_reports.csv",
+   "status": 200,
+   "fresh": true,
+   "carried_from": null,
+   "problem": null
+  },
+  {
+   "id": "OR-RANK-DAILY",
+   "name": "OpenRouter daily token rankings",
+   "used_for": "Compounding",
+   "url": "https://openrouter.ai/api/v1/datasets/rankings-daily",
+   "status": 200,
+   "fresh": true,
+   "carried_from": null,
+   "problem": null
+  }
+ ]
+}
