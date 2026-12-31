@@ -61,3 +61,7 @@ Read-only, and any site may fetch it (CORS `*`):
 - No subscriber emails, tokens or keys are in this repository or in its Actions logs.
 - Email sign-ups on the site are stored in the site's own private database, never here.
 - The digest's recipient address and the mail key are GitHub Actions secrets.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
